@@ -1,1 +1,1 @@
-{"gender": ["Female", "Male", "Prefer not to say"], "appointment_day": ["Friday", "Monday", "Saturday", "Sunday", "Thursday", "Tuesday", "Wednesday"]}
+{"gender": ["Female", "Male", "Prefer not to say"], "appointment_day": ["Friday", "Monday", "Saturday", "Sunday", "Thursday", "Tuesday", "Wednesday"], "thresholds": [0.3214157667160034, 0.5257529700994492], "group_rates": {"Lower": 0.407, "Moderate": 0.451, "Higher": 0.591}}

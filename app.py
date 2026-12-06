@@ -13,7 +13,8 @@ with open("app_info.json") as f:
     info = json.load(f)
 
 NO_SHOW = classes.index("No-Show")
-LOW, HIGH = 0.40, 0.55          # risk-group cut-offs, adjust after checking validation results
+LOW, HIGH = info.get("thresholds", [0.40, 0.55])   # set from validation data in the notebook
+GROUP_RATES = info.get("group_rates", {})          # share of real no-shows per group (test data)
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
 
@@ -66,6 +67,9 @@ with single:
         st.metric("Estimated no-show chance", f"{p:.0%}")
         {"Lower": st.success, "Moderate": st.warning, "Higher": st.error}[group](
             f"{group} risk group")
+        if group in GROUP_RATES:
+            st.write(f"In our test data, about {GROUP_RATES[group]:.0%} of patients in this "
+                     "group missed their appointment.")
         if group != "Lower":
             st.write("Suggestion: send a reminder close to the date and confirm attendance.")
         st.caption("A planning aid based on past appointment patterns, not a certainty.")
